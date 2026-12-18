@@ -1,0 +1,39 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/alert-state-manager
+
+# Test binary, built with `go test -c`
+*.test
+
+# Go coverage and profiling outputs
+*.out
+coverage.html
+*.prof
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Docker local data (if bind-mounted)
+pgdata/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
