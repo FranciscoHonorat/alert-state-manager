@@ -21,15 +21,19 @@ func NewIncidentStatus(status string) (IncidentStatus, error) {
 	}
 }
 
-func (s IncidentStatus) CanTransitionTo() []IncidentStatus {
+func (s IncidentStatus) CanTransitionTo(next IncidentStatus) bool {
 	switch s {
 	case IncidentStatusOpen:
-		return []IncidentStatus{IncidentStatusAcknowledged, IncidentStatusResolved}
+		return next == IncidentStatusAcknowledged || next == IncidentStatusResolved
 	case IncidentStatusAcknowledged:
-		return []IncidentStatus{IncidentStatusResolved}
+		return next == IncidentStatusResolved
 	case IncidentStatusResolved:
-		return []IncidentStatus{}
+		return false
 	default:
-		return []IncidentStatus{}
+		return false
 	}
+}
+
+func (s IncidentStatus) IsActive() bool {
+	return s == IncidentStatusOpen || s == IncidentStatusAcknowledged
 }
