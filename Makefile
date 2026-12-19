@@ -34,8 +34,8 @@ vet: ## Executa análise estática com go vet
 lint: ## Executa golangci-lint
 	golangci-lint run ./...
 
-fmt: ## Formata o código Go
-	gofmt -s -w .
+fmt: ## Formata o código Go (gofmt + goimports via golangci-lint)
+	golangci-lint fmt ./...
 
 check: vet lint test ## Executa vet, lint e testes
 
